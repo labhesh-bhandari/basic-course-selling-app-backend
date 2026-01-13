@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const { string, email } = require("zod");
 const Schema = mongoose.Schema;
 const ObjectId = Schema.ObjectId;
 
@@ -20,18 +19,30 @@ const Course = new Schema({
     price : Number,
     description : String,
     imageUrl : String,
-    creatorId : ObjectId
+    creatorId : {
+        type: Schema.Types.ObjectId,
+        ref: "admins",
+        required: true
+    }
 });
 
 const Purchase = new Schema({
-    userId : ObjectId,
-    courseId : ObjectId
+    userId : {
+        type: Schema.Types.ObjectId,
+        ref: "users",
+        required: true
+    },
+    courseId : {
+        type: Schema.Types.ObjectId,
+        ref: "courses",
+        required: true
+    }
 });
 
 
 const UserModel = mongoose.model("users", User);
-const CourseModel = mongoose.model("courses", Course);
 const AdminModel = mongoose.model("admins", Admin);
+const CourseModel = mongoose.model("courses", Course);
 const PurchaseModel = mongoose.model("purchases", Purchase);
 
 module.exports = {

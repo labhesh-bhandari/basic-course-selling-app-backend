@@ -1,0 +1,1 @@
+# This is the backend of a basic course selling application

@@ -92,7 +92,7 @@ userRouter.get("/courses", userAuth, async (req, res) => {
     const userId = req.id;
     const courses = await PurchaseModel.find({
         userId : userId
-    });
+    }).populate("courseId");
     if(courses.length === 0){
         res.json({
             message: "You have not purchased any courses yet"
